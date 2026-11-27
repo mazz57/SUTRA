@@ -1,1 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --color-bone: #ede8dc;
+  --color-paper: #f8f5ed;
+  --color-ink: #171c1a;
+  --color-graphite: #4c534d;
+  --color-muted: #7a8177;
+  --color-line: #d7d0c0;
+  --color-signal: #cf4a17;
+  --color-signal-soft: #f4e1d4;
+  --color-teal: #1e5a49;
+  --color-teal-soft: #dbe7df;
+  --color-amber: #a9761c;
+  --color-amber-soft: #f1e5cb;
+  --color-crimson: #a52f26;
+  --color-crimson-soft: #f3ddd8;
+
+  --font-sans: 'Archivo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .panel {
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-line);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-line);
+    padding: 0.15rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-paper);
+    padding: 0.55rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    transition: border-color 150ms, background-color 150ms, color 150ms;
+  }
+
+  .btn:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn-solid {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn-solid:hover {
+    background-color: var(--color-signal);
+    border-color: var(--color-signal);
+    color: var(--color-paper);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+  }
+
+  .grid-canvas {
+    background-color: var(--color-bone);
+    background-image:
+      linear-gradient(to right, rgba(23, 28, 26, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 28, 26, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+.scenario-view article, .scenario-view details { background: var(--color-paper); border: 1px solid var(--color-line); padding: 1rem; }
+.scenario-view h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .5rem; }
+.scenario-view details { margin-block: .5rem; }
+.scenario-view summary { cursor: pointer; font-weight: 600; }
+.scenario-view form { display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; margin-top: 1rem; }
+.scenario-view label { display: grid; gap: .25rem; text-transform: capitalize; font-size: .85rem; }
+.scenario-view input, .scenario-view select { border: 1px solid var(--color-line); padding: .4rem; }
+.scenario-view button { background: var(--color-ink); color: white; padding: .4rem .8rem; }
+.scenario-view button:disabled { opacity: .6; }
+.scenario-view a { color: var(--color-teal); text-decoration: underline; }
+
+.scenario-view fieldset, .scenario-view label { min-width: 0; max-width: 100%; }
+.scenario-view input, .scenario-view select { min-width: 0; max-width: 100%; }

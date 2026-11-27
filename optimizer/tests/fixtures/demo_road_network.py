@@ -41,8 +41,10 @@ DEMO_EDGES = [
 
 
 def demo_request() -> dict:
+    # Fresh copies so tests that mutate the payload never pollute the shared
+    # demo fixtures (pytest runs tests in one process).
     return {
         "disasterId": DISASTER_ID,
-        "nodes": DEMO_NODES,
-        "edges": DEMO_EDGES,
+        "nodes": [dict(node) for node in DEMO_NODES],
+        "edges": [dict(edge) for edge in DEMO_EDGES],
     }

@@ -1,44 +1,67 @@
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+
 const links = [
-  { label: 'Dashboard', to: '/' },
-  { label: 'Disasters', to: '/disasters', soon: true },
-  { label: 'Shelters', to: '/shelters', soon: true },
-  { label: 'Warehouses', to: '/warehouses', soon: true },
-  { label: 'Resources', to: '/resources', soon: true },
+  { code: '01', label: 'Dashboard',  to: '/'           },
+  { code: '02', label: 'Disasters',  to: '/disasters'  },
+  { code: '03', label: 'Shelters',   to: '/shelters'   },
+  { code: '04', label: 'Warehouses', to: '/warehouses' },
+  { code: '05', label: 'Allocation', to: '/allocation' },
+  { code: '06', label: 'Map',        to: '/map'        },
+  { code: '07', label: 'Simulation', to: '/simulation' },
+  { code: '08', label: 'Analytics',  to: '/analytics'  },
 ]
+
+export function MobileNavigation() {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  return <select aria-label="Navigate to module" className="max-w-32 border border-line bg-paper p-1 text-sm md:hidden"
+    value={pathname} onChange={event => navigate(event.target.value)}>
+    {links.map(link => <option key={link.to} value={link.to}>{link.label}</option>)}
+  </select>
+}
 
 export default function Sidebar() {
   return (
-    <aside className="hidden w-56 shrink-0 flex-col border-r border-slate-200 bg-white p-4 md:flex">
-      <div className="mb-6 flex items-center gap-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-600 text-sm font-bold text-white">
-          SU
+    <aside className="hidden w-60 shrink-0 flex-col border-r border-ink/20 bg-ink text-paper md:flex">
+      <div className="flex h-14 items-center gap-3 border-b border-white/10 px-5">
+        <span className="relative flex h-8 w-8 items-center justify-center border border-white/25">
+          <span className="absolute -right-px -top-px h-2 w-2 bg-signal" />
+          <span className="font-display text-lg leading-none">S</span>
         </span>
         <div>
-          <p className="text-sm font-bold text-slate-800">SUTRA</p>
-          <p className="text-xs text-slate-500">Relief Allocation</p>
+          <p className="font-mono text-[11px] font-semibold tracking-[0.22em]">SUTRA</p>
+          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">Relief command</p>
         </div>
       </div>
 
-      <nav className="flex flex-col gap-1">
+      <p className="px-5 pb-2 pt-5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
+        Modules
+      </p>
+
+      <nav className="flex flex-col">
         {links.map((link) => (
-          <a
+          <NavLink
             key={link.label}
-            href={link.to}
-            className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+            to={link.to}
+            end={link.to === '/'}
+            className={({ isActive }) =>
+              `group flex items-center gap-3 border-l-2 px-5 py-2.5 text-sm transition-colors ${
+                isActive
+                  ? 'border-signal bg-white/[0.06] text-paper'
+                  : 'border-transparent text-white/55 hover:bg-white/[0.04] hover:text-paper'
+              }`
+            }
           >
-            {link.label}
-            {link.soon && (
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                soon
-              </span>
-            )}
-          </a>
+            <span className="font-mono text-[10px] tracking-[0.08em] text-white/30 group-hover:text-white/50">
+              {link.code}
+            </span>
+            <span className="tracking-wide">{link.label}</span>
+            <span className="ml-auto h-1 w-1 bg-signal opacity-0 transition-opacity group-hover:opacity-40" />
+          </NavLink>
         ))}
       </nav>
 
-      <p className="mt-auto text-xs text-slate-400">
-        Smart Unified Transport and Relief Allocation
-      </p>
+
     </aside>
   )
 }

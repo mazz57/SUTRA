@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -23,3 +25,10 @@ class GraphBuildRequest(BaseModel):
     disasterId: str = Field(min_length=1)
     nodes: list[RoadNodeIn]
     edges: list[RoadEdgeIn] = Field(default_factory=list)
+
+
+class RouteRequest(GraphBuildRequest):
+    sourceNodeId: str = Field(min_length=1)
+    destinationNodeId: str = Field(min_length=1)
+    # Rejected with VALIDATION_ERROR for anything else; no silent fallback.
+    weight: Literal["distanceKm", "travelTimeMin"]

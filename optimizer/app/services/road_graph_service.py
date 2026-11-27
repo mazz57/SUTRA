@@ -42,12 +42,12 @@ def _validate_edges(payload) -> list:
     return node_ids
 
 
-def build_road_graph(payload) -> dict:
-    """Build a routable directed graph from one disaster's road network.
+def build_routable_digraph(payload) -> tuple[nx.DiGraph, list, list]:
+    """Shared routable-graph builder for graph stats and routing.
 
-    Edge direction is preserved (DiGraph, no automatic bidirectionality).
-    Inaccessible (flooded/blocked) edges are excluded from the routable
-    graph but reported with a deterministic reason code.
+    Preserves edge direction (DiGraph, no automatic bidirectionality),
+    excludes inaccessible (flooded/blocked) edges, and returns
+    (graph, usable_edges, excluded_edges).
     """
     _validate_edges(payload)
 
@@ -86,6 +86,18 @@ def build_road_graph(payload) -> dict:
                 "travelTimeMin": edge.travelTimeMin,
             }
         )
+
+    return graph, usable_edges, excluded_edges
+
+
+def build_road_graph(payload) -> dict:
+    """Build a routable directed graph from one disaster's road network.
+
+    Edge direction is preserved (DiGraph, no automatic bidirectionality).
+    Inaccessible (flooded/blocked) edges are excluded from the routable
+    graph but reported with a deterministic reason code.
+    """
+    graph, usable_edges, excluded_edges = build_routable_digraph(payload)
 
     # Weakly connected components: isolated nodes appear as singleton
     # components, so disconnected networks are visible in the statistics.

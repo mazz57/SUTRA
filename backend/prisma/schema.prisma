@@ -167,6 +167,10 @@ model AllocationRun {
   status          AllocationStatus @default(UNKNOWN)
   objectiveValue  Float?
   executionTimeMs Int?
+  // Full optimizer response (allocations, unmet, skipped, summary) so history
+  // keeps exactly what was shown when the plan was generated.
+  resultJson      Json?
+  approvedAt      DateTime?
   createdAt       DateTime         @default(now())
 
   disaster        Disaster         @relation(fields: [disasterId], references: [id])

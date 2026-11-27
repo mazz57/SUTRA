@@ -1,50 +1,46 @@
+import ScenarioView from './components/ScenarioView.jsx'
 import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
-import Sidebar from './components/Sidebar.jsx'
-import TopNav from './components/TopNav.jsx'
-import Dashboard from './pages/Dashboard.jsx'
+import Sidebar    from './components/Sidebar.jsx'
+import TopNav     from './components/TopNav.jsx'
+import Allocation from './pages/Allocation.jsx'
+import Simulation from './pages/Simulation.jsx'
 import { apiGet } from './lib/api.js'
 
 export default function App() {
-  const [health, setHealth] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [status, setStatus] = useState('checking')
 
   useEffect(() => {
     let cancelled = false
-
-    apiGet('/health')
-      .then((data) => {
-        if (!cancelled) setHealth(data)
-      })
-      .catch((err) => {
-        if (!cancelled) setError(err)
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-
-    return () => {
-      cancelled = true
+    async function check() {
+      try {
+        const report = await apiGet('/health')
+        if (!cancelled) setStatus(report.status)
+      } catch (error) {
+        if (!cancelled) setStatus(error.code === 'DATABASE_DISCONNECTED' ? 'degraded' : 'down')
+      }
     }
+    check()
+    const timer = setInterval(check, 30000)
+    return () => { cancelled = true; clearInterval(timer) }
   }, [])
 
-  const status = health?.status === 'ok' ? 'ok' : 'down'
-
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="flex h-screen overflow-hidden bg-bone">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopNav status={status} />
-        <main className="flex-1 overflow-y-auto">
+        <main className="grid-canvas flex-1 overflow-y-auto">
           <Routes>
-            <Route
-              path="/"
-              element={
-                <Dashboard health={health} loading={loading} error={error} />
-              }
-            />
+            <Route path="/"           element={<ScenarioView key="Dashboard" section="Dashboard" />} />
+            <Route path="/disasters"  element={<ScenarioView key="Disasters" section="Disasters" />} />
+            <Route path="/shelters"   element={<ScenarioView key="Shelters" section="Shelters" />} />
+            <Route path="/warehouses" element={<ScenarioView key="Warehouses" section="Warehouses" />} />
+            <Route path="/allocation" element={<Allocation />} />
+            <Route path="/map"        element={<ScenarioView key="MapView" section="Road map" />} />
+            <Route path="/simulation" element={<Simulation />} />
+            <Route path="/analytics"  element={<ScenarioView key="Analytics" section="Analytics" />} />
           </Routes>
         </main>
       </div>
