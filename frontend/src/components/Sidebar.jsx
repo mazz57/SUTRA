@@ -14,7 +14,7 @@ const links = [
 export function MobileNavigation() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  return <select aria-label="Navigate to module" className="max-w-32 border border-line bg-paper p-1 text-sm md:hidden"
+  return <select aria-label="Navigate to module" className="field-control w-auto max-w-44 py-1.5 text-[11px] md:hidden"
     value={pathname} onChange={event => navigate(event.target.value)}>
     {links.map(link => <option key={link.to} value={link.to}>{link.label}</option>)}
   </select>

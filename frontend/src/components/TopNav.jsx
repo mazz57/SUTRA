@@ -24,7 +24,7 @@ export default function TopNav({ status }) {
       <div className="flex shrink-0 items-center gap-3 md:gap-5">
         <div className="flex items-center gap-2">
           <span className={`h-1.5 w-1.5 ${connected ? 'animate-pulse bg-teal' : 'bg-crimson'}`} />
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
+          <span className="max-w-40 truncate font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
             {connected ? 'Database connected' : status === 'checking' ? 'Checking connection' : status === 'degraded' ? 'Database unavailable' : 'API unavailable'}
           </span>
         </div>

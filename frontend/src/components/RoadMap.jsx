@@ -23,13 +23,29 @@ export default function RoadMap({ network }) {
   if (!nodes.length) return <p>Add a road node to begin plotting this scenario.</p>
   const byId = new Map(nodes.map(n => [n.id,n]))
   const point = n => [n.latitude,n.longitude]
-  return <><form onSubmit={findRoute} onChange={() => { setRoute(null); setMessage('') }}>
-      <fieldset disabled={busy} className="flex flex-wrap items-end gap-4">
-      {[['sourceNodeId','Origin'],['destinationNodeId','Destination']].map(([name,label],i) => <label key={name}>{label}<select name={name} defaultValue={nodes[i]?.id}>{nodes.map(n => <option key={n.id} value={n.id}>{n.name}</option>)}</select></label>)}
-      <label>Minimise<select name="weight"><option value="distanceKm">Distance</option><option value="travelTimeMin">Travel time</option></select></label>
-      <button>{busy ? 'Calculating...' : 'Find route'}</button></fieldset></form>
-    {message && <p role="alert">{message}</p>}
-    {route && <p role="status">{route.nodePath.map(id => byId.get(id)?.name).join(' → ')} · {route.totalDistanceKm} km · {route.totalTravelTimeMin} min</p>}
+  return <div className="space-y-3">
+    <form onSubmit={findRoute} onChange={() => { setRoute(null); setMessage('') }}>
+      <fieldset disabled={busy} className="flex flex-wrap items-end gap-3">
+        {[['sourceNodeId','Origin'],['destinationNodeId','Destination']].map(([name,label],i) => (
+          <label key={name} className="field-label min-w-0 flex-1 sm:max-w-56">
+            {label}
+            <select name={name} defaultValue={nodes[i]?.id} className="field-control py-1.5 text-xs">
+              {nodes.map(n => <option key={n.id} value={n.id}>{n.name}</option>)}
+            </select>
+          </label>
+        ))}
+        <label className="field-label min-w-0 flex-1 sm:max-w-40">
+          Minimise
+          <select name="weight" className="field-control py-1.5 text-xs">
+            <option value="distanceKm">Distance</option>
+            <option value="travelTimeMin">Travel time</option>
+          </select>
+        </label>
+        <button type="submit" className="btn btn-solid" disabled={busy}>{busy ? 'Calculating…' : 'Find route'}</button>
+      </fieldset>
+    </form>
+    {message && <p role="alert" className="border border-crimson/25 bg-crimson-soft px-3 py-2 text-xs text-crimson">{message}</p>}
+    {route && <p role="status" className="border border-line bg-bone px-3 py-2 text-xs text-graphite">{route.nodePath.map(id => byId.get(id)?.name).join(' → ')} · <b className="text-ink">{route.totalDistanceKm} km</b> · <b className="text-ink">{route.totalTravelTimeMin} min</b></p>}
     <MapContainer key={nodes.map(n => n.id).join(',')} bounds={nodes.map(point)} boundsOptions={{maxZoom:14,padding:[25,25]}} style={{height:420,zIndex:0}}>
     <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'/>
     {edges.map(e => {
@@ -39,5 +55,5 @@ export default function RoadMap({ network }) {
     })}
     {route && route.nodePath.length > 1 && <Polyline positions={route.nodePath.map(id => point(byId.get(id)))} pathOptions={{color:"#285fb3",weight:6}}/>}
     {nodes.map(n => <CircleMarker key={n.id} center={point(n)} radius={6}><Popup>{n.name}</Popup></CircleMarker>)}
-  </MapContainer></>
+  </MapContainer></div>
 }
