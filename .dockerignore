@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/package*.json
+!backend/prisma.config.ts
+!backend/prisma/
+!backend/prisma/**
+!backend/src/
+!backend/src/**
+!optimizer/
+!optimizer/requirements.txt
+!optimizer/app/
+!optimizer/app/**
+!deploy/
+!deploy/start.sh
+**/__pycache__/

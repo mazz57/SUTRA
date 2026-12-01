@@ -111,3 +111,8 @@ Edge rendered all eight routes at 390 and 1440 pixels with no page-wide horizont
 - [x] Added a configurable public API URL and Vercel deep-link routing. Replaced the README and added DEPLOYMENT.md for Render, PostgreSQL and Vercel.
 - [x] Verified 37 Express tests, 92 optimizer tests, frontend lint and a production build with a configured API URL.
 - [ ] Deploy the demo and exercise a map route and saved allocation through the hosted frontend.
+
+## Free backend deployment
+- [x] Added a root Dockerfile, .dockerignore and deploy/start.sh to run Express and a loopback-only optimizer together. Updated DEPLOYMENT.md with the free deployment steps.
+- [x] Built the Linux image and tested the seeded scenario with 512 MB and zero swap. A route and three sequential algorithm comparisons succeeded. Peak container memory was 134 MB with zero OOM events.
+- [ ] Deploy this image to Render Free and verify the hosted demo.
