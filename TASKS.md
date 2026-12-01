@@ -86,3 +86,28 @@ Review against PRD.md identified working CRUD endpoints, Dijkstra routing, three
 - [x] Compare all eight screens with live API data on desktop and mobile and run frontend verification.
 
 Edge rendered all eight routes at 390 and 1440 pixels with no page-wide horizontal overflow. Checked live plan totals, facility names, node and edge selectors, and run count. Browser-only fixtures exercised missing historical snapshots and fully skipped demand. Frontend lint and build passed.
+
+## Project report
+- [x] Prepared SUTRA Mini Project Report.docx using the supplied report structure and recorded rehearsal evidence. Submission details await student confirmation.
+
+## Phase 9 - UI/UX pass on all pages
+- [x] Added shared UI primitives (`components/Ui.jsx`): panel/header, stat grid, badges, progress, tabs, empty/loading/error states and table/field styles in `index.css`.
+- [x] Redesigned the reusable `RecordForm` into a sharp, collapsible authoring panel with labelled fields, inline validation feedback and compact edit mode.
+- [x] Rebuilt the live section views behind `ScenarioView`: Dashboard, Disasters, Shelters, Warehouses, Road map and Analytics now render API data with the dossier design system.
+- [x] Polished Allocation and Simulation with the shared primitives, responsive grids, sharp-corner controls and consistent status badges; aligned the in-map route planner controls.
+- [x] Verified all eight routes render live data in headless Edge (desktop) with no runtime errors; `npm run lint` clean and `npm run build` succeeds.
+
+## Presentation and report alignment
+- [x] Reviewed the uploaded slides and report against the implementation, corrected the nine-slide presentation, and documented section-specific report updates in README.md.
+
+## Live service and road map check (2026-12-01)
+
+- [x] Verified Vite, Express, FastAPI and configured Neon PostgreSQL connectivity. Restarted Express with working database TLS access after reproducing a disconnected health response.
+- [x] Checked the DEMO map in Edge, including loaded OpenStreetMap tiles and the route overlay. Both route weights bypassed a closed road using three accessible links (24 km, 39 min).
+- [x] Backend tests (37), optimizer tests (92), frontend lint and production build passed.
+
+## Deployment preparation
+- [x] Removed retired fixture pages, starter assets and bundled editor skill files. Excluded local submission documents from Git.
+- [x] Added a configurable public API URL and Vercel deep-link routing. Replaced the README and added DEPLOYMENT.md for Render, PostgreSQL and Vercel.
+- [x] Verified 37 Express tests, 92 optimizer tests, frontend lint and a production build with a configured API URL.
+- [ ] Deploy the demo and exercise a map route and saved allocation through the hosted frontend.

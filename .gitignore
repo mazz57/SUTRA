@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 dist/
 coverage/
+.pytest_cache/
+/SUTRA_Mini_Project (1).pptx
+/SUTRA_Mini_Project_Corrected.pptx
+/SUTRA_Updated_Report.docx

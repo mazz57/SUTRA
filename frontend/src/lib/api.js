@@ -1,4 +1,4 @@
-const API_BASE = '/api'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
 
 async function request(path, { method = 'GET', body } = {}) {
   const options = { method, headers: { Accept: 'application/json' } }
@@ -12,7 +12,7 @@ async function request(path, { method = 'GET', body } = {}) {
     response = await fetch(`${API_BASE}${path}`, options)
   } catch {
     const error = new Error(
-      'Cannot reach the SUTRA backend. Start Express with "npm run dev" in backend/.',
+      'Cannot reach the SUTRA backend. Check the API address and connection.',
     )
     error.code = 'BACKEND_UNREACHABLE'
     throw error
